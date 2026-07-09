@@ -19,6 +19,41 @@
     rel="stylesheet"
   />
 
+  <!--
+  =====================================================================
+  META PIXEL (FACEBOOK ADS TRACKING) — SETUP REQUIRED
+  This lets Facebook Ads Manager report cost per BOOKING, not just clicks.
+
+  HOW TO SET UP:
+  1. Go to Meta Events Manager (business.facebook.com/events_manager)
+  2. Create a Pixel (or open your existing one) and copy its ID —
+     a long number like 1234567890123456
+  3. Replace YOUR_PIXEL_ID_HERE in BOTH places below with that number
+  4. Remove the comment markers around the pixel block
+     (delete the lines marked "REMOVE THIS LINE")
+
+  A Calendly booking listener further down the page will then fire a
+  "Schedule" event automatically whenever a parent completes a booking.
+  =====================================================================
+  -->
+  <!-- REMOVE THIS LINE TO ACTIVATE THE PIXEL
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID_HERE');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID_HERE&ev=PageView&noscript=1"
+  /></noscript>
+  REMOVE THIS LINE TO ACTIVATE THE PIXEL -->
+
   <style>
     /*
     =====================================================================
@@ -820,13 +855,13 @@
 
       <!-- Subheading — change this text -->
       <p class="hero__sub">
-        Patient, personalised tuition that builds confidence alongside
-        academic results — both in person and online.
+        Patient, expert tuition in small group classes — with 1-to-1
+        support available for GCSE students. In person and online.
       </p>
 
       <!-- Call-to-action buttons — change the text and links as needed -->
       <div class="hero__cta-group">
-        <a href="#contact" class="btn">Book a Free Consultation</a>
+        <a href="#booking" class="btn">Book a Free Taster Session</a>
         <a href="#services" class="btn btn--outline">Explore Our Tuition</a>
       </div>
 
@@ -844,7 +879,8 @@
         <li>Qualified Science Teacher</li>
         <li>Former AQA Examiner</li>
         <li>Specialist SEN Experience</li>
-        <li>Face-to-Face &amp; Online</li>
+        <li>Small Group Classes</li>
+        <li>1-to-1 for GCSE Students</li>
         <li>Free Taster Session</li>
       </ul>
     </div>
@@ -903,12 +939,12 @@
               <span class="stat-box__label">Age Range</span>
             </div>
             <div class="stat-box">
-              <span class="stat-box__number">1–1</span>
-              <span class="stat-box__label">Personalised</span>
+              <span class="stat-box__number">Small</span>
+              <span class="stat-box__label">Group Classes</span>
             </div>
             <div class="stat-box">
-              <span class="stat-box__number">100%</span>
-              <span class="stat-box__label">Dedicated</span>
+              <span class="stat-box__number">1–1</span>
+              <span class="stat-box__label">For GCSE Students</span>
             </div>
           </div>
 
@@ -928,8 +964,11 @@
       <span class="section-label">How We Work</span>
       <h2>Choose the Tuition That Suits You</h2>
       <p class="section-intro">
-        Whether your child learns better in person or from the comfort of home,
-        we offer the same high-quality, individually tailored support.
+        Our sessions run as small group classes, so every child gets
+        personal attention while learning alongside their peers — with
+        1-to-1 tuition available for GCSE students. Whether your child
+        learns better in person or from the comfort of home, the same
+        high-quality, individually tailored support applies.
       </p>
 
       <div class="services-grid">
@@ -946,6 +985,7 @@
           </p>
           <!-- Bullet points — add or remove <li> items freely -->
           <ul>
+            <li>Small group classes with personal attention</li>
             <li>SATs and GCSE preparation</li>
             <li>Immediate feedback in every session</li>
             <li>Practical exam strategies</li>
@@ -964,7 +1004,8 @@
             face-to-face provision.
           </p>
           <ul>
-            <li>Live interactive sessions</li>
+            <li>Live interactive small group classes</li>
+            <li>1-to-1 sessions for GCSE students</li>
             <li>Learn from anywhere in the UK</li>
             <li>Structured and easy to follow</li>
             <li>Builds independence and confidence</li>
@@ -1057,11 +1098,11 @@
     <div class="container">
       <h2>Ready to Help Your Child Aim Higher?</h2>
       <p>
-        Book a free, no-obligation consultation today. We will listen,
-        assess where your child is, and put together a plan to help them
-        feel confident and prepared.
+        Book a free, no-obligation 30-minute taster session today. We will
+        listen, assess where your child is, and put together a plan to help
+        them feel confident and prepared.
       </p>
-      <a href="#contact" class="btn">Get in Touch Today</a>
+      <a href="#booking" class="btn">Book Your Free Taster</a>
     </div>
   </section>
 
@@ -1146,6 +1187,8 @@
       <p class="section-intro">
         Select a subject below to see your tutor's live availability.
         All slots are kept up to date in real time — what you see is what's free.
+        Sessions run as small group classes, with 1-to-1 tuition available
+        for GCSE students.
       </p>
 
       <!-- SUBJECT TOGGLE — built dynamically from tutor data -->
@@ -1456,7 +1499,8 @@
           <span class="footer__logo">Aiming <span>High</span> Tutors</span>
           <p>
             Qualified, caring tutors helping students from KS2 to GCSE build
-            confidence and achieve their best results.
+            confidence and achieve their best results — in small group classes,
+            with 1-to-1 tuition available for GCSE students.
           </p>
         </div>
 
@@ -1902,6 +1946,28 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
+
+    /* ------------------------------------------------------------------
+    PART 6 — META PIXEL BOOKING EVENT (Calendly listener)
+    When a parent completes a booking in the embedded Calendly widget,
+    Calendly sends a "calendly.event_scheduled" message to this page.
+    This listener catches it and fires a Meta Pixel "Schedule" event so
+    Facebook Ads Manager can report cost per booking.
+
+    This is safe to leave in place even before the Pixel is set up —
+    it only fires if the Pixel (fbq) is present on the page.
+    ------------------------------------------------------------------ */
+    window.addEventListener('message', function (e) {
+      if (
+        e.origin === 'https://calendly.com' &&
+        e.data && e.data.event === 'calendly.event_scheduled'
+      ) {
+        // Fire Meta Pixel "Schedule" event if the pixel is loaded
+        if (typeof fbq === 'function') {
+          fbq('track', 'Schedule');
+        }
+      }
+    });
 
   </script>
 
